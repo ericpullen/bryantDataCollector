@@ -7,6 +7,8 @@ Handles GraphQL queries for Carrier Infinity energy data.
 
 import json
 import requests
+
+from carrier_auth import BROWSER_USER_AGENT
 from typing import Optional, Dict, Any
 
 
@@ -26,6 +28,7 @@ class CarrierEnergy:
         """
         self.access_token = access_token
         self.session = requests.Session()
+        self.session.headers["User-Agent"] = BROWSER_USER_AGENT
     
     def graphql_query(self, query: str, variables: Optional[dict] = None, operation_name: Optional[str] = None) -> Optional[dict]:
         """

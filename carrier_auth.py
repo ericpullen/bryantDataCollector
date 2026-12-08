@@ -14,6 +14,14 @@ from datetime import datetime
 
 # Carrier/Bryant OAuth Configuration
 OKTA_BASE_URL = "https://sso.carrier.com"
+
+# Since 2026-12-07 sso.carrier.com sits behind a Cloudflare filter that answers
+# python-requests' default User-Agent with a 403 "Attention Required!" page
+# before Okta sees the request. A browser User-Agent passes.
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 OKTA_AUTH_SERVER = "default"
 OKTA_CLIENT_ID = "0oa1ce7hwjuZbfOMB4x7"
 
@@ -63,6 +71,7 @@ class CarrierAuth:
     
     def __init__(self):
         self.session = requests.Session()
+        self.session.headers["User-Agent"] = BROWSER_USER_AGENT
         self.access_token: Optional[str] = None
         self.refresh_token: Optional[str] = None
         self.id_token: Optional[str] = None
